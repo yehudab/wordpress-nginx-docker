@@ -1,0 +1,18 @@
+# Rotate the nginx container's bind-mounted logs.
+# Install: sudo install -m 644 -o root -g root logrotate/nginx-docker /etc/logrotate.d/nginx-docker
+# (logrotate refuses group-writable config files, so copy rather than symlink.)
+/home/ubuntu/wordpress-nginx-docker/logs/nginx/*.log {
+    daily
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    dateext
+    # logs/nginx is owned by ubuntu and group-writable; logrotate requires su in that case
+    su root root
+    sharedscripts
+    postrotate
+        /usr/bin/docker exec nginx nginx -s reopen >/dev/null 2>&1 || true
+    endscript
+}
