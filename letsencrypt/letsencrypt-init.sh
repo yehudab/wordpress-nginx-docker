@@ -89,7 +89,7 @@ cd ${LE_DIR}
 docker run -it --rm \
     -v ${CERTS}:/etc/letsencrypt \
     -v ${CERTS_DATA}:/data/letsencrypt \
-    certbot/certbot \
+    certbot/certbot:v5.12.0 \
     certonly \
     --webroot --webroot-path=/data/letsencrypt \
     -d mycar.${FQDN_OR_IP} -d staticman.${FQDN_OR_IP} -d apps.${FQDN_OR_IP}
